@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey kamu 😳</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: 'Poppins', sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg, #ff6b81, #ff9ff3);
+
+    padding: 20px;
+}
+
+.container {
+
+    width: 100%;
+    max-width: 380px;
+
+    background: rgba(255,255,255,0.15);
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    backdrop-filter: blur(10px);
+
+    color: white;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+p {
+    font-size: 14px;
+}
+
+.buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+    position: relative;
+}
+
+button {
+
+    padding: 12px 18px;
+
+    font-size: 16px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+#yes {
+
+    background: white;
+
+    color: #ff4d6d;
+}
+
+#no {
+
+    background: white;
+
+    color: #444;
+
+    position: relative;
+}
+
+#message {
+
+    margin-top: 20px;
+
+    font-size: 16px;
+
+    opacity: 0;
+
+    transform: translateY(10px);
+
+    transition: 0.5s;
+}
+
+#message.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.emoji {
+
+    position: fixed;
+
+    top: -20px;
+
+    font-size: 22px;
+
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+
+    to {
+
+        transform: translateY(110vh);
+
+        opacity: 0;
+    }
+}
+
+
+/* mobile adjustment */
+
+@media (max-width: 400px) {
+
+    h1 { font-size: 20px; }
+
+    h2 { font-size: 18px; }
+
+    button {
+
+        font-size: 14px;
+        padding: 10px 16px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>HAYY CACAAA 😏</h1>
+
+<p>I have some question for you...</p>
+
+<h2>Will you be my Valentine?</h2>
+
+<div class="buttons">
+
+<button id="no">No 🙄</button>
+
+<button id="yes">Yes 😳</button>
+
+</div>
+
+<div id="message">
+
+YAYYY 😆❤️<br><br>
+
+WWKWKWKWKKW<br>
+
+<b>MAKASII UDAH KLIK YESSS😌</b><br><br>
+
+Next boleh kali yaa yang beneran HAHAHA
+
+</div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+
+
+// tombol no kabur tapi tetap di area aman
+
+noBtn.addEventListener("click", () => {
+
+    const x = Math.random() * 80 - 40;
+    const y = Math.random() * 40 - 20;
+
+    noBtn.style.transform =
+        `translate(${x}px, ${y}px)`;
+
+});
+
+
+// tombol yes
+
+yesBtn.addEventListener("click", () => {
+
+    message.classList.add("show");
+
+    setInterval(() => {
+
+        const emoji = document.createElement("div");
+
+        emoji.innerHTML =
+            ["❤️","💖","😍","😳","😆"]
+            [Math.floor(Math.random()*5)];
+
+        emoji.className = "emoji";
+
+        emoji.style.left =
+            Math.random()*100+"vw";
+
+        emoji.style.animationDuration =
+            (Math.random()*3+2)+"s";
+
+        document.body.appendChild(emoji);
+
+        setTimeout(() => emoji.remove(), 4000);
+
+    }, 300);
+
+});
+
+</script>
+
+</body>
+</html>
